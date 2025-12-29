@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字幕图片生成工具</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="panel left">
+    <div class="section">
+      <div class="section-title">上传图片</div>
+      <div class="upload-row">
+        <input id="fileInput" type="file" accept="image/*">
+        <button id="chooseBtn" class="primary">选择图片</button>
+        <div id="fileName" class="muted">未选择文件</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">字幕设置</div>
+      <div class="grid">
+        <div class="field">
+          <label>字幕高度</label>
+          <div class="input-with-unit">
+            <input id="subtitleHeight" type="number" min="20" value="40">
+            <span class="unit">px</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>字体大小</label>
+          <div class="input-with-unit">
+            <input id="fontSize" type="number" min="12" value="20">
+            <span class="unit">px</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>字体颜色</label>
+          <div class="color-row">
+            <input id="fontColor" type="color" value="#ffffff">
+            <input id="fontColorHex" class="hex" value="#ffffff">
+          </div>
+        </div>
+        <div class="field">
+          <label>轮廓颜色</label>
+          <div class="color-row">
+            <input id="strokeColor" type="color" value="#000000">
+            <input id="strokeColorHex" class="hex" value="#000000">
+          </div>
+        </div>
+        <div class="field">
+          <label>字体样式</label>
+          <select id="fontFamily">
+            <option value="system-ui">系统默认</option>
+            <option value="Arial, Helvetica, sans-serif">Arial</option>
+            <option value="PingFang SC, Microsoft YaHei, system-ui">中文</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>字体粗细</label>
+          <select id="fontWeight">
+            <option value="normal">正常</option>
+            <option value="bold">加粗</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">字幕内容</div>
+      <textarea id="lines" placeholder="请输入字幕内容，支持换行，整体生成一张图片"></textarea>
+      <div class="actions">
+        <button id="generateBtn" class="primary">生成字幕图片</button>
+        <button id="saveBtn" class="secondary" disabled>保存图片</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel right">
+    <div class="section-title">预览</div>
+    <div id="previewArea" class="preview-area">
+      <div class="placeholder">
+        <div class="ph-icon">🖼</div>
+        <div class="ph-text">请先上传图片并生成字幕</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script src="app.js"></script>
+</body>
+<style id="dynamic-style"></style>
+</html>
